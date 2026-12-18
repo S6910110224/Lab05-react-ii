@@ -1,18 +1,35 @@
-import type { Product } from '../types/product'
+import { Link } from 'react-router-dom'
+import { getCategoryName, type Product } from '../types/product'
 
 interface ProductCardProps {
   product: Product
+  isFavorite: boolean
+  onToggleFavorite: (id: number) => void
 }
 
-function ProductCard({ product }: ProductCardProps) {
+function ProductCard({ product, isFavorite, onToggleFavorite }: ProductCardProps) {
   const inStock = product.stock > 0
 
   return (
     <article className="flex flex-col rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-1 hover:shadow-lg">
-      <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
-        {product.category}
-      </span>
-      <h3 className="mt-1 text-lg font-semibold text-gray-900">{product.name}</h3>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs font-semibold uppercase tracking-wide text-blue-600">
+          {getCategoryName(product.category)}
+        </span>
+        <button
+          type="button"
+          onClick={() => onToggleFavorite(product.id)}
+          className="rounded-full px-2 py-1 text-sm transition hover:bg-gray-100"
+        >
+          {isFavorite ? '❤️' : '🤍'}
+        </button>
+      </div>
+
+      <Link to={`/products/${product.id}`} className="hover:text-blue-600">
+        <h3 className="mt-1 text-lg font-semibold text-gray-900 hover:text-blue-600">
+          {product.name}
+        </h3>
+      </Link>
 
       <p className="mt-3 text-2xl font-bold text-gray-800">
         ฿{product.price.toLocaleString('th-TH')}
